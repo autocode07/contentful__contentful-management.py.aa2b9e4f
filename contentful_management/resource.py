@@ -347,9 +347,7 @@ class FieldsResource(Resource):
         return self.sys.get('locale', None)
 
     def _real_field_id_for(self, field_id):
-        for raw_field_id in self.raw['fields'].keys():
-            if snake_case(raw_field_id) == field_id:
-                return raw_field_id
+        pass
 
     def _serialize_value(self, value):
         if isinstance(value, Resource):
