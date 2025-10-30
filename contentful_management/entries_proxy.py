@@ -16,7 +16,7 @@ API reference: https://www.contentful.com/developers/docs/references/content-man
 """
 
 
-class EntriesProxy(ClientProxy):
+class EntriesProxy():
     """
     API reference: https://www.contentful.com/developers/docs/references/content-management-api/#/reference/entries
     """
