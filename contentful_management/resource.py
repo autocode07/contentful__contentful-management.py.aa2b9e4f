@@ -338,14 +338,6 @@ class FieldsResource(Resource):
         result['fields'] = self.fields_with_locales()
         return result
 
-    @property
-    def locale(self):
-        """
-        Returns the resource locale.
-        """
-
-        return self.sys.get('locale', None)
-
     def _real_field_id_for(self, field_id):
         for raw_field_id in self.raw['fields'].keys():
             if snake_case(raw_field_id) == field_id:
@@ -385,14 +377,6 @@ class FieldsResource(Resource):
         super(FieldsResource, self)._update_from_resource(other)
         if hasattr(other, '_fields'):
             self._fields = other._fields
-
-    def __getattr__(self, name, *args, **kwargs):
-        if name in ['__getstate__', '__setstate__']:
-            return super(FieldsResource, self).__getattr__(name, *args, **kwargs)
-        locale = self._locale()
-        if name in self._fields.get(locale, {}):
-            return self._fields[locale][name]
-        return super(FieldsResource, self).__getattr__(name)
 
     def __setattr__(self, name, value):
         if name not in ['raw', 'sys', 'default_locale',
