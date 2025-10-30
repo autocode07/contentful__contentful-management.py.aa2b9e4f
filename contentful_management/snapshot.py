@@ -60,9 +60,10 @@ class Snapshot(Resource, EnvironmentAwareResource):
         return result
 
     def __repr__(self):
-        return "<Snapshot[{0}] id='{1}'>".format(
-            self.sys.get('snapshot_entity_type', ''),
-            self.sys.get('id', '')
+        """TODO: Implement this function"""
+        return "<Snapshot {0} id='{1}'>".format(
+            self.sys['snapshot_entity_type'],
+            self.sys.get('id', 'N/A')
         )
 
     def save(self):
